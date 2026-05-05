@@ -1,0 +1,271 @@
+{
+  "info": {
+    "name": "Farmacia API - Pruebas",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Registrar ADMIN",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Administrador\",\n  \"email\": \"admin@gmail.com\",\n  \"password\": \"123456\",\n  \"rol\": \"ADMIN\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@gmail.com\",\n  \"password\": \"123456\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Catalogo",
+      "item": [
+        {
+          "name": "Crear Tipo Medicamento",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/catalogo/tipos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"descripcion\": \"Tableta\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Crear Especialidad",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/catalogo/especialidades",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"descripcionEsp\": \"Analg\\u00e9sico\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Crear Laboratorio",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/catalogo/laboratorios",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"razonSocial\": \"Laboratorio Vida SAC\",\n  \"direccion\": \"Av. Principal 123\",\n  \"telefono\": \"999888777\",\n  \"email\": \"contacto@vida.com\",\n  \"contacto\": \"Juan P\\u00e9rez\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Medicamentos",
+      "item": [
+        {
+          "name": "Crear Medicamento",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/medicamentos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"descripcionMed\": \"Paracetamol 500mg\",\n  \"fechaFabricacion\": \"2025-01-10\",\n  \"fechaVencimiento\": \"2027-01-10\",\n  \"Presentacion\": \"Caja x 10 tabletas\",\n  \"stock\": 20,\n  \"precioVentaUni\": 1.5,\n  \"precioVentaPres\": 12.0,\n  \"CodTipoMed\": 1,\n  \"Marca\": \"Gen\\u00e9rico\",\n  \"CodEspec\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "Listar Medicamentos",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/medicamentos"
+          }
+        },
+        {
+          "name": "Actualizar Medicamento",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/medicamentos/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"stock\": 25,\n  \"precioVentaUni\": 1.7\n}"
+            }
+          }
+        },
+        {
+          "name": "Eliminar Medicamento",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/medicamentos/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Compras",
+      "item": [
+        {
+          "name": "Registrar Compra",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/compras",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fechaEmision\": \"2026-05-04\",\n  \"Situacion\": \"Registrada\",\n  \"CodLab\": 1,\n  \"NroFacturaProv\": \"F001-0001\",\n  \"detalles\": [\n    {\n      \"CodMedicamento\": 1,\n      \"cantidad\": 15,\n      \"precio\": 8.5\n    }\n  ]\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ventas",
+      "item": [
+        {
+          "name": "Registrar Venta",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/ventas",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fechaEmision\": \"2026-05-04\",\n  \"Motivo\": \"Venta al cliente\",\n  \"Situacion\": \"Registrada\",\n  \"detalles\": [\n    {\n      \"CodMedicamento\": 1,\n      \"cantidadRequerida\": 5\n    }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "Venta Sin Stock",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/ventas",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fechaEmision\": \"2026-05-04\",\n  \"Motivo\": \"Venta al cliente\",\n  \"Situacion\": \"Registrada\",\n  \"detalles\": [\n    {\n      \"CodMedicamento\": 1,\n      \"cantidadRequerida\": 9999\n    }\n  ]\n}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
